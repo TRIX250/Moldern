@@ -1,0 +1,38 @@
+# Node
+node_modules/
+.next/
+out/
+build/
+dist/
+.env*
+!.env.example
+
+# Rust
+target/
+**/*.rs.bk
+Cargo.lock.lock
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Next.js
+.next/
+
+# NPM
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+
+# Other
+coverage/
+.vercel
+.turbo

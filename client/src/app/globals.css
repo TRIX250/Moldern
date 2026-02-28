@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  :root {
+    /* Base Theme Variables - Emerald Green & Deep Slate */
+    --background: #020617;
+    --foreground: #f8fafc;
+    --card: #0f172a;
+    --card-foreground: #f8fafc;
+    --popover: #0f172a;
+    --popover-foreground: #f8fafc;
+    --primary: #1fb182;
+    /* Emerald Green Accent */
+    --primary-foreground: #ffffff;
+    --secondary: #34d399;
+    /* Emerald-400 */
+    --secondary-foreground: #022c22;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --accent: #1fb182;
+    --accent-foreground: #ffffff;
+    --destructive: #ef4444;
+    --destructive-foreground: #fef2f2;
+    --border: rgba(255, 255, 255, 0.05);
+    --input: #020617;
+    --ring: #1fb182;
+    --radius: 1rem;
+
+    /* InzuRwanda Premium Palette Variables */
+    --bg-main: #020617;
+    --bg-card: #0f172a;
+    --accent-primary: #1fb182;
+    --accent-primary-hover: #17936a;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --success-accent: #1fb182;
+    --border-subtle: rgba(255, 255, 255, 0.05);
+
+    --bg-dark: #020617;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  span,
+  div {
+    cursor: default;
+  }
+
+  /* Make sure inputs, buttons and links continue to function as expected */
+  input,
+  textarea,
+  select {
+    cursor: text;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  /* Global Responsive Typography */
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+  }
+
+  h4 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2.25rem !important;
+    }
+
+    h2 {
+      font-size: 1.85rem !important;
+    }
+
+    h3 {
+      font-size: 1.5rem !important;
+    }
+
+    h4 {
+      font-size: 1.25rem !important;
+    }
+
+    p {
+      font-size: 1rem !important;
+    }
+
+    span,
+    div {
+      font-size: 0.9375rem;
+    }
+  }
+}
+
+/* --- Premium Component Styles --- */
+
+/* Card Styling */
+.card,
+.form-container,
+.profile-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+/* Buttons */
+.btn-primary,
+.save-changes-btn {
+  background: var(--accent-primary);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px 0 rgba(31, 177, 130, 0.3);
+  cursor: pointer;
+  padding: 0.75rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary:hover,
+.save-changes-btn:hover {
+  transform: translateY(-2px);
+  background: var(--accent-primary-hover);
+  box-shadow: 0 6px 20px rgba(31, 177, 130, 0.4);
+}
+
+/* Sidebar & Navigation */
+.sidebar-item.active {
+  background-color: rgba(31, 177, 130, 0.15);
+  color: var(--accent-primary);
+  border-right: 3px solid var(--accent-primary);
+}
+
+/* Input Fields */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea {
+  background: #020617 !important;
+  border: 1px solid #334155 !important;
+  color: var(--text-main) !important;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent-primary) !important;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(31, 177, 130, 0.2);
+}
+
+/* Notification Toggles */
+.switch-input:checked+.slider {
+  background-color: var(--accent-primary);
+}
+
+/* --- Utility Classes & Effects --- */
+
+.glass {
+  @apply backdrop-blur-md bg-white/5 dark:bg-black/40 border border-white/10;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px rgba(31, 177, 130, 0.15);
+}
+
+/* Live Background Overlay */
+.live-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      rgba(31, 177, 130, 0.08) 0%,
+      var(--bg-main) 70%);
+  transform: scale(var(--bg-scale, 1));
+  transition: transform 0.5s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+.hot-listings,
+.featured-properties {
+  background: transparent !important;
+}
+
+.why-trust-section,
+.listings-container {
+  background: var(--bg-main) !important;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* InzuRwanda Seamless Integration Theme */
+
+/* Hero Search Container - Making it feel like part of the photo */
+.search-container {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  /* This makes it look like frosted glass */
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  /* Matching your rounded search bar */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s ease;
+}
+
+@media (min-width: 768px) {
+  .search-container {
+    border-radius: 50px;
+  }
+}
+
+.search-container:hover {
+  background: rgba(15, 23, 42, 0.75);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* Search Input - Blending with the wallpaper */
+.search-input-field {
+  background: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+.search-input-field::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.search-input-field:focus {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* The Green Button - Keep the color but add "Light Leak" effect */
+.btn-search {
+  background: linear-gradient(135deg, #1fb182 0%, #0f835d 100%);
+  border: none;
+  box-shadow: 0 0 15px rgba(31, 177, 130, 0.4);
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-search:hover {
+  box-shadow: 0 0 25px rgba(31, 177, 130, 0.6);
+  transform: scale(1.02);
+}
+
+/* Section Transitions (The white lines you marked) */
+.featured-properties-section {
+  background: linear-gradient(to bottom, transparent, #020617);
+  /* Fades into the background */
+  padding-top: 50px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Property Titles & Text */
+.featured-title {
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  /* Helps text pop over busy wallpapers */
+  letter-spacing: -0.02em;
+}
